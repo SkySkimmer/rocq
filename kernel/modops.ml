@@ -494,17 +494,14 @@ let inline_of_modtype inl mp mtb =
    [delta] it starts from is the resolver of the module being passed. *)
 let inline_delta_resolver env inl mp mtb delta =
   let constants = inline_of_modtype inl mp mtb in
-  let rec make_inline delta = function
-    | [] -> delta
-    | kn :: r ->
-      let con = Environ.constant_of_kn env kn in
-      let constant = lookup_constant con env in
-      let l = make_inline delta r in
-      match constant.const_body with
-      | Undef _ | OpaqueDef _ | Primitive _ | Symbol _ -> l
-      | Def constr ->
-        let ctx = Declareops.constant_polymorphic_context constant in
-        let constr = {UVars.univ_abstracted_value=constr; univ_abstracted_binder=ctx} in
-        add_inline_body_delta_resolver kn constr l
+  let make_inline delta kn =
+    let con = Environ.constant_of_kn env kn in
+    let constant = lookup_constant con env in
+    match constant.const_body with
+    | Undef _ | OpaqueDef _ | Primitive _ | Symbol _ -> delta
+    | Def constr ->
+      let ctx = Declareops.constant_polymorphic_context constant in
+      let constr = {UVars.univ_abstracted_value=constr; univ_abstracted_binder=ctx} in
+      add_inline_body_delta_resolver kn constr delta
   in
-  make_inline delta constants
+  List.fold_left make_inline delta constants
