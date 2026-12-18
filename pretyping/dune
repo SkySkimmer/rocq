@@ -4,4 +4,4 @@
  (public_name rocq-runtime.pretyping)
  (wrapped false)
  (modules_without_implementation locus pattern glob_term ltac_pretype)
- (libraries engine))
+ (libraries engine) (instrumentation (backend bisect_ppx_ng)))

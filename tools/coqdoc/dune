@@ -15,13 +15,13 @@
 (library
  (name coqdoclib)
  (modules :standard \ coqdoc)
- (libraries str rocq-runtime.boot rocq-runtime.config rocq-runtime.clib rocq-runtime.lib))
+ (libraries str rocq-runtime.boot rocq-runtime.config rocq-runtime.clib rocq-runtime.lib) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name coqdoc)
  (public_name coqdoc)
  (package coq-core)
  (modules coqdoc)
- (libraries coqdoclib))
+ (libraries coqdoclib) (instrumentation (backend bisect_ppx_ng)))
 
 (ocamllex cpretty)

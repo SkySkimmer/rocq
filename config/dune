@@ -3,7 +3,7 @@
  (synopsis "Rocq Configuration Variables")
  (public_name rocq-runtime.config)
  (modules coq_config)
- (wrapped false))
+ (wrapped false) (instrumentation (backend bisect_ppx_ng)))
 
 (library
  (name byte_config)
@@ -12,9 +12,9 @@
  (modules coq_byte_config)
  (wrapped false)
  (libraries compiler-libs.toplevel)
- (modes byte))
+ (modes byte) (instrumentation (backend bisect_ppx_ng)))
 
-(executable (name list_plugins) (modules list_plugins))
+(executable (name list_plugins) (modules list_plugins) (instrumentation (backend bisect_ppx_ng)))
 (rule (targets plugin_list)
   (deps (source_tree %{project_root}/plugins))
   (action (with-stdout-to %{targets} (chdir %{project_root} (run config/list_plugins.exe)))))

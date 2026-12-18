@@ -4,7 +4,7 @@
  (synopsis "Rocq's ssreflect plugin")
  (modules_without_implementation ssrast)
  (flags :standard -open Gramlib)
- (libraries rocq-runtime.plugins.ssrmatching))
+ (libraries rocq-runtime.plugins.ssrmatching) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets ssrvernac.ml)

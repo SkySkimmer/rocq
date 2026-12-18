@@ -4,4 +4,4 @@
  (public_name coqdep)
  (package coq-core)
  (modules coqdep)
- (libraries coqdeplib))
+ (libraries coqdeplib) (instrumentation (backend bisect_ppx_ng)))

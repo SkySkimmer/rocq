@@ -1,7 +1,7 @@
 ; Default flags for all Rocq libraries.
 (env
  ; cf explanation for warning settings in configure.ml
- (dev     (flags :standard -w +a-4-9-27-40..42-44-45-48-58-67-68-70 -warn-error +a \ -short-paths)
+ (dev     (flags :standard -w +a-4-9-27-40..42-44-45-48-58-67-68-70 -warn-error +a -warn-error -71 \ -short-paths)
           (rocq (flags :standard -w +default)))
  (release (flags :standard)
           (ocamlopt_flags :standard -O3))

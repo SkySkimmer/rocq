@@ -3,7 +3,7 @@
  (public_name rocq-runtime.plugins.ssreflect_rewrite)
  (synopsis "Rocq's ssreflect plugin for rewrite compatibility")
  (flags :standard -open Gramlib)
- (libraries rocq-runtime.plugins.ssrmatching rocq-runtime.plugins.ssreflect))
+ (libraries rocq-runtime.plugins.ssrmatching rocq-runtime.plugins.ssreflect) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets ssrrewrite.ml)

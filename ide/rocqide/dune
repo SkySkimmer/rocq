@@ -6,7 +6,7 @@
  (public_name rocqide-server.core)
  (wrapped false)
  (modules document)
- (libraries rocq-runtime.boot rocq-runtime.lib))
+ (libraries rocq-runtime.boot rocq-runtime.lib) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name idetop)
@@ -14,7 +14,7 @@
  (package rocqide-server)
  (modules idetop)
  (libraries rocq-runtime.toplevel rocqide-server.protocol platform_specific)
- (link_flags -linkall))
+ (link_flags -linkall) (instrumentation (backend bisect_ppx_ng)))
 
 ; IDE Client, we may want to add the macos_prehook.ml conditionally.
 (library
@@ -34,12 +34,12 @@
  (foreign_stubs
   (language c)
   (names shared_os_stubs))
-)
+ (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name gen_gtk_platform)
  (modules gen_gtk_platform)
- (libraries conf))
+ (libraries conf) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets gtk_platform.conf config.ml)
@@ -67,7 +67,7 @@
  (package rocqide)
  (modules rocqide_main)
  (modes exe byte)
- (libraries rocqide_gui))
+ (libraries rocqide_gui) (instrumentation (backend bisect_ppx_ng)))
 
 (documentation
  (package rocqide))

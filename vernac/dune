@@ -6,7 +6,7 @@
  (modules_without_implementation vernacexpr)
  ; until ocaml/dune#4892 fixed
  ; (private_modules comProgramFixpoint egramcoq)
- (libraries tactics parsing findlib.dynload))
+ (libraries tactics parsing findlib.dynload) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_proofs.ml)

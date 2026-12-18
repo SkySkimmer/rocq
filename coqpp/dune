@@ -5,11 +5,11 @@
  (name coqpp)
  (wrapped false)
  (modules :standard \ coqpp)
- (modules_without_implementation coqpp_ast))
+ (modules_without_implementation coqpp_ast) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (public_name coqpp)
  (empty_module_interface_if_absent)
  (package coq-core)
  (libraries coqpp)
- (modules coqpp))
+ (modules coqpp) (instrumentation (backend bisect_ppx_ng)))

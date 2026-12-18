@@ -3,7 +3,7 @@
  (public_name rocq-runtime.plugins.nsatz_core)
  (synopsis "Rocq's nsatz solver plugin")
  (modules (:standard \ g_nsatz))
- (libraries rocq-runtime.tactics))
+ (libraries rocq-runtime.tactics) (instrumentation (backend bisect_ppx_ng)))
 
 (library
  (name nsatz_plugin)
@@ -11,7 +11,7 @@
  (synopsis "Rocq's nsatz solver plugin (Ltac1 syntax)")
  (modules g_nsatz)
  (flags :standard -open Nsatz_core_plugin)
- (libraries rocq-runtime.plugins.nsatz_core rocq-runtime.plugins.ltac))
+ (libraries rocq-runtime.plugins.nsatz_core rocq-runtime.plugins.ltac) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_nsatz.ml)

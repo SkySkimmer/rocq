@@ -2,7 +2,7 @@
  (name funind_plugin)
  (public_name rocq-runtime.plugins.funind)
  (synopsis "Rocq's functional induction plugin")
- (libraries rocq-runtime.plugins.ltac rocq-runtime.plugins.extraction))
+ (libraries rocq-runtime.plugins.ltac rocq-runtime.plugins.extraction) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_indfun.ml)

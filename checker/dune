@@ -17,7 +17,7 @@
  (package rocq-runtime)
  (modules rocqchk)
  (flags :standard -open Coq_checklib)
- (libraries coq_checklib))
+ (libraries coq_checklib) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name coqchk)
@@ -26,7 +26,7 @@
  (package coq-core)
  (modules coqchk)
  (flags :standard -open Coq_checklib)
- (libraries coq_checklib))
+ (libraries coq_checklib) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name votour)
@@ -34,5 +34,5 @@
  (package rocq-runtime)
  (modules votour)
  (flags :standard -open Coq_checklib)
- (libraries coq_checklib))
+ (libraries coq_checklib) (instrumentation (backend bisect_ppx_ng)))
 

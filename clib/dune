@@ -9,11 +9,11 @@
   (select memprof_coq.ml from
    (!memprof-limits -> memprof_coq.std.ml)
    (memprof-limits -> memprof_coq.memprof.ml))
-   str unix threads))
+   str unix threads) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name unicodetable_gen)
- (modules unicodetable_gen))
+ (modules unicodetable_gen) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets unicodetable.ml)

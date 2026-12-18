@@ -4,7 +4,7 @@
  (synopsis "Rocq support for finding and exec-ing subcommands")
  (wrapped false) ; no point repeating the Rocqshim name
  (modules rocqshim)
- (libraries boot unix findlib))
+ (libraries boot unix findlib) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (public_name rocq)
@@ -12,7 +12,7 @@
  (modules rocq)
  (modes exe byte)
  ; we statically link the "small" subcommands instead of having separate binaries
- (libraries rocqshim coqdeplib coqpp coqdoclib rocqwc rocqworkmgr rocqtex rocqmakefile rocqfind))
+ (libraries rocqshim coqdeplib coqpp coqdoclib rocqwc rocqworkmgr rocqtex rocqmakefile rocqfind) (instrumentation (backend bisect_ppx_ng)))
 
 (install
  (section bin)
@@ -24,35 +24,35 @@
  (public_name coqtop)
  (package coq-core)
  (modules coqtop_bin)
- (libraries rocqshim))
+ (libraries rocqshim) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name coqtop_byte_bin)
  (public_name coqtop.byte)
  (package coq-core)
  (modules coqtop_byte_bin)
- (libraries rocqshim))
+ (libraries rocqshim) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name coqc_bin)
  (public_name coqc)
  (package coq-core)
  (modules coqc_bin)
- (libraries rocqshim))
+ (libraries rocqshim) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name rocqnative)
  (modules rocqnative)
  (libraries rocq-runtime.kernel)
  (modes exe byte) ; NB byte not installed, just exists for debugger
- (link_flags -linkall))
+ (link_flags -linkall) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name coqnative)
  (public_name coqnative)
  (package coq-core)
  (modules coqnative)
- (libraries rocqshim))
+ (libraries rocqshim) (instrumentation (backend bisect_ppx_ng)))
 
 ; Workers
 (executable

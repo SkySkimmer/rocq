@@ -3,16 +3,16 @@
  (public_name rocq-runtime.coqworkmgrapi)
  (modules coqworkmgrApi)
  (wrapped false)
- (libraries str unix))
+ (libraries str unix) (instrumentation (backend bisect_ppx_ng)))
 
 (library
  (name rocqworkmgr)
  (modules rocqworkmgr)
- (libraries coqworkmgrApi))
+ (libraries coqworkmgrApi) (instrumentation (backend bisect_ppx_ng)))
 
 (executable
  (name coqworkmgr)
  (public_name coqworkmgr)
  (package coq-core)
  (modules coqworkmgr)
- (libraries rocqworkmgr))
+ (libraries rocqworkmgr) (instrumentation (backend bisect_ppx_ng)))

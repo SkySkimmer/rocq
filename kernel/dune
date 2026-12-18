@@ -5,7 +5,7 @@
  (wrapped false)
  (modules_without_implementation values declarations entries)
  (modules (:standard \ genOpcodeFiles uint63_31 uint63_63 float64_31 float64_63))
- (libraries boot lib coqrun dynlink))
+ (libraries boot lib coqrun dynlink) (instrumentation (backend bisect_ppx_ng)))
 
 ; used by dune coq mode
 (deprecated_library_name
@@ -14,7 +14,7 @@
 
 (executable
   (name genOpcodeFiles)
-  (modules genOpcodeFiles))
+  (modules genOpcodeFiles) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets vmopcodes.ml)

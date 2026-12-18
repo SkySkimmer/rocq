@@ -2,7 +2,7 @@
  (name ssrmatching_plugin)
  (public_name rocq-runtime.plugins.ssrmatching)
  (synopsis "Rocq ssrmatching plugin")
- (libraries rocq-runtime.plugins.ltac))
+ (libraries rocq-runtime.plugins.ltac) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_ssrmatching.ml)

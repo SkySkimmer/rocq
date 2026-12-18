@@ -3,6 +3,6 @@
  (public_name rocqide-server.protocol)
  (wrapped false)
  (modules_without_implementation interface)
- (libraries rocq-runtime.lib))
+ (libraries rocq-runtime.lib) (instrumentation (backend bisect_ppx_ng)))
 
 (ocamllex xml_lexer)

@@ -8,7 +8,7 @@
  (libraries rocq-runtime.stm
   (select memtrace_init.ml from
    (memtrace -> memtrace_init.memtrace.ml)
-   (!memtrace -> memtrace_init.default.ml))))
+   (!memtrace -> memtrace_init.default.ml))) (instrumentation (backend bisect_ppx_ng)))
 
 ; Interp provides the `zarith` library to plugins, we could also use
 ; -linkall in the plugins file, to be discussed.

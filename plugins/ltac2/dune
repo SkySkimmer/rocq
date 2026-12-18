@@ -3,7 +3,7 @@
  (public_name rocq-runtime.plugins.ltac2)
  (synopsis "Ltac2 plugin")
  (modules_without_implementation tac2expr tac2qexpr tac2types)
- (libraries vernac rocq-runtime.plugins.cc_core))
+ (libraries vernac rocq-runtime.plugins.cc_core) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_ltac2.ml)

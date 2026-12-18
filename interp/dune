@@ -4,4 +4,4 @@
  (public_name rocq-runtime.interp)
  (wrapped false)
  (modules_without_implementation constrexpr notation_term)
- (libraries zarith pretyping gramlib))
+ (libraries zarith pretyping gramlib) (instrumentation (backend bisect_ppx_ng)))

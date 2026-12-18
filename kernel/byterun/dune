@@ -5,7 +5,7 @@
  (foreign_stubs
   (language c)
   (names rocq_fix_code rocq_float64 rocq_memory rocq_values rocq_interp)
-  (flags :standard (:include %{project_root}/config/dune.c_flags))))
+  (flags :standard (:include %{project_root}/config/dune.c_flags))) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets rocq_instruct.h)

@@ -3,7 +3,7 @@
  (public_name rocq-runtime.parsing)
  (wrapped false)
  (modules_without_implementation notation_gram)
- (libraries rocq-runtime.gramlib interp))
+ (libraries rocq-runtime.gramlib interp) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_prim.ml)

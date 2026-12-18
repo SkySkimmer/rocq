@@ -4,4 +4,4 @@
  (public_name rocq-runtime.proofs)
  (wrapped false)
  (modules_without_implementation tactypes)
- (libraries pretyping))
+ (libraries pretyping) (instrumentation (backend bisect_ppx_ng)))

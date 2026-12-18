@@ -3,7 +3,7 @@
  (public_name rocq-runtime.plugins.number_string_notation)
  (synopsis "Rocq number and string notation plugin")
  (modules g_number_string number_string)
- (libraries rocq-runtime.vernac))
+ (libraries rocq-runtime.vernac) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_number_string.ml)

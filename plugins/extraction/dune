@@ -2,7 +2,7 @@
  (name extraction_plugin)
  (public_name rocq-runtime.plugins.extraction)
  (synopsis "Rocq's extraction plugin")
- (libraries rocq-runtime.vernac))
+ (libraries rocq-runtime.vernac) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_extraction.ml)

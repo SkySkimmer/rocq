@@ -43,7 +43,7 @@ ROCQ_EXE:=../_build/install/$(DUNE_CONTEXT)/bin/rocq
 
 $(TEST_SUITE_CONFIG_FILE):
 	$(SHOW) 'coq_config_to_make > $@'
-	$(HIDE)dune build $(CONFIG_TO_MAKE_EXE)
+	$(HIDE)dune build --instrument-with bisect_ppx_ng $(CONFIG_TO_MAKE_EXE)
 	$(HIDE)$(CONFIG_TO_MAKE_EXE) $(ROCQ_EXE) > $@
 endif
 

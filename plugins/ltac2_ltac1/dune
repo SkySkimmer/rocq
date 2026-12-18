@@ -2,7 +2,7 @@
  (name ltac2_ltac1_plugin)
  (public_name rocq-runtime.plugins.ltac2_ltac1)
  (synopsis "Ltac2 and Ltac1 interoperability plugin")
- (libraries ltac_plugin ltac2_plugin))
+ (libraries ltac_plugin ltac2_plugin) (instrumentation (backend bisect_ppx_ng)))
 
 (rule
  (targets g_ltac2_ltac1.ml)

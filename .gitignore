@@ -1,3 +1,4 @@
+*.coverage
 *.glob
 *.d
 *.d.raw
@@ -132,6 +133,7 @@ doc/tools/docgram/updated_rsts
 
 # other auto-generated files
 
+_coverage
 ide/rocqide/default.bindings
 ide/rocqide/default_bindings_src.exe
 ide/rocqide/index_urls.txt
